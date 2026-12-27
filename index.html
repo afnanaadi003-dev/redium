@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redium — Editorial Video Essays &amp; Visual Stories</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Fonts: Newsreader (serif headlines), Inter (UI), JetBrains Mono (timestamps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Multi-Theme Design Tokens */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F7F7F7;
+      --bg-hover: #F2F2F2;
+      --bg-pill: #F2F2F2;
+      --bg-pill-active: #191919;
+      --text-pill-active: #FFFFFF;
+      --text-primary: #191919;
+      --text-secondary: #6B6B6B;
+      --text-muted: #8E8E8E;
+      --border-subtle: #E6E6E6;
+      --accent: #1A8917;
+      --accent-hover: #156D12;
+      --accent-soft: rgba(26, 137, 23, 0.10);
+      --modal-backdrop: rgba(18, 18, 18, 0.62);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="parchment"] {
+      --bg-page: #FBF8F1;
+      --bg-surface: #F5EFE3;
+      --bg-subtle: #EFE8D8;
+      --bg-hover: #E7DEC9;
+      --bg-pill: #EAE2D1;
+      --bg-pill-active: #2C251D;
+      --text-pill-active: #FBF8F1;
+      --text-primary: #241F1A;
+      --text-secondary: #685E53;
+      --text-muted: #8C8073;
+      --border-subtle: #E2D9C6;
+      --accent: #1E7A46;
+      --accent-hover: #165D35;
+      --accent-soft: rgba(30, 122, 70, 0.12);
+      --modal-backdrop: rgba(36, 31, 26, 0.65);
+      --shadow-card: 0 1px 2px rgba(36, 31, 26, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #121212;
+      --bg-surface: #1A1A1A;
+      --bg-subtle: #222222;
+      --bg-hover: #2A2A2A;
+      --bg-pill: #242424;
+      --bg-pill-active: #EAEAEA;
+      --text-pill-active: #121212;
+      --text-primary: #EAEAEA;
+      --text-secondary: #A3A3A3;
+      --text-muted: #757575;
+      --border-subtle: #2B2B2B;
+      --accent: #2EA043;
+      --accent-hover: #3FB950;
+      --accent-soft: rgba(46, 160, 67, 0.16);
+      --modal-backdrop: rgba(0, 0, 0, 0.78);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .bg-page { background-color: var(--bg-page); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-subtle { background-color: var(--bg-subtle); }
+    .bg-pill { background-color: var(--bg-pill); }
+    .text-primary-theme { color: var(--text-primary); }
+    .text-secondary-theme { color: var(--text-secondary); }
+    .text-muted-theme { color: var(--text-muted); }
+    .border-subtle { border-color: var(--border-subtle); }
+
+    .hover-subtle:hover { background-color: var(--bg-hover); }
+
+    /* Hide scrollbar on horizontal topic strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Editorial serif polish */
+    .editorial-title {
+      font-family: 'Newsreader', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Clap burst animation */
+    @keyframes clapPop {
+      0% { transform: translateY(0) scale(0.9); opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+    }
+    .clap-burst {
+      animation: clapPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Smooth modal entrance */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-anim {
+      animation: modalFadeIn 0.2s ease-out forwards;
+    }
+
+    /* Toast notification */
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim {
+      animation: toastSlide 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#1A8917]/20">
+  <!-- Sticky Top Editorial Navigation Bar -->
+  <header class="sticky top-0 z-40 h-16 border-b border-subtle backdrop-blur-md transition-colors" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);">
+    <div class="max-w-[1440px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Left: Sidebar Toggle + Redium Wordmark -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          id="sidebarToggleBtn"
+          type="button"
+          aria-label="Toggle topics sidebar"
+          class="p-2.5 rounded-full hover-subtle text-secondary-theme hover:text-primary-theme transition-colors"
+          title="Toggle Topics & Channels"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Custom Redium Mark -->
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-serif font-bold text-lg text-white shadow-sm" style="background: linear-gradient(135deg, #191919 0%, #3a3a3a 100%);">
+            R
+          </span>
+          <span class="editorial-title text-2xl sm:text-[26px] font-bold tracking-tight text-primary-theme">
+            Redium
+          </span>
+          <span class="hidden md:inline-flex items-center text-[11px] font-medium px-2 py-0.5 rounded-full bg-pill text-secondary-theme">
+            Video Essays
+          </span>
+        </button>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="flex-1 max-w-md mx-1 sm:mx-4">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-muted-theme absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search essays, creators, topics..."
+            class="w-full pl-10 pr-9 py-2 text-sm rounded-full bg-subtle text-primary-theme placeholder:text-muted-theme border border-transparent focus:border-[var(--border-subtle)] focus:bg-surface focus:outline-none transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2.5 p-1 rounded-full text-muted-theme hover:text-primary-theme"
+            aria-label="Clear search"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Theme Switcher + Saved Toggle + Publish Video CTA -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Multi-Theme Switcher -->
+        <div class="flex items-center p-1 rounded-full bg-subtle border border-subtle" role="group" aria-label="Theme switcher">
+          <button
+            type="button"
+            data-theme-btn="light"
+            title="Editorial Light"
+            class="theme-btn w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium transition-all"
+            aria-label="Editorial Light theme"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-white border border-neutral-300 block"></span>
+          </button>
+          <button
+            type="button"
+            data-theme-btn="parchment"
+            title="Warm Parchment"
+            class="theme-btn w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium transition-all"
+            aria-label="Warm Parchment theme"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-[#F3E9D2] border border-[#C9B99A] block"></span>
+          </button>
+          <button
+            type="button"
+            data-theme-btn="dark"
+            title="Dark Ink"
+            class="theme-btn w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium transition-all"
+            aria-label="Dark Ink theme"
+          >
+            <span class="w-3.5 h-3.5 rounded-full bg-[#1C1C1C] border border-neutral-600 block"></span>
+          </button>
+        </div>
+
+        <!-- Bookmarks Filter Button -->
+        <button
+          id="bookmarksFilterBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium border border-subtle hover-subtle text-secondary-theme hover:text-primary-theme transition-colors"
+          title="View bookmarked videos"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span id="bookmarkCountBadge" class="text-xs font-mono">0</span>
+        </button>
+
+        <!-- Publish Video Trigger -->
+        <button
+          id="openPublishBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium text-white transition-all active:scale-[0.98]"
+          style="background-color: var(--accent);"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Publish Video</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+    <!-- Optional Collapsible Left Sidebar (Topics & Channels) -->
+    <aside
+      id="leftSidebar"
+      class="w-64 shrink-0 border-r border-subtle bg-page transition-all duration-200 hidden lg:block sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto"
+    >
+      <div class="p-5 space-y-6">
+        <div>
+          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-muted-theme mb-3">
+            Editorial Feeds
+          </h2>
+          <nav class="space-y-1">
+            <button type="button" data-feed-mode="for-you" class="feed-mode-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                For You
+              </span>
+            </button>
+            <button type="button" data-feed-mode="following" class="feed-mode-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+                Following
+              </span>
+              <span id="followingCountBadge" class="text-xs font-mono text-muted-theme">0</span>
+            </button>
+            <button type="button" data-feed-mode="bookmarks" class="feed-mode-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                Reading List
+              </span>
+              <span id="sidebarBookmarkBadge" class="text-xs font-mono text-muted-theme">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-muted-theme mb-3">
+            Topics
+          </h2>
+          <div id="sidebarTopicsList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-muted-theme mb-3">
+            Featured Channels
+          </h2>
+          <div id="sidebarCreatorsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile / Drawer Sidebar Backdrop -->
+    <div id="mobileSidebarBackdrop" class="fixed inset-0 z-40 hidden lg:hidden" style="background: var(--modal-backdrop);">
+      <aside id="mobileSidebarPanel" class="w-72 max-w-[85vw] h-full bg-page border-r border-subtle p-5 overflow-y-auto space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="editorial-title text-xl font-bold">Topics &amp; Channels</span>
+          <button id="closeMobileSidebarBtn" type="button" class="p-2 rounded-full hover-subtle">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="mobileSidebarContent" class="space-y-6"></div>
+      </aside>
+    </div>
+
+    <!-- Center Editorial Feed + Right Rail -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6">
+      <div class="max-w-[1060px] mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] gap-10">
+        <!-- Main Feed Column -->
+        <section class="min-w-0">
+          <!-- Horizontal Category Filter Strip -->
+          <div class="relative mb-6 pb-3 border-b border-subtle">
+            <div id="topicPillsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pr-4"></div>
+          </div>
+
+          <!-- Active Filter / Format Controls Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-2">
+              <h1 id="feedHeading" class="editorial-title text-2xl sm:text-3xl font-semibold text-primary-theme">
+                Recommended Video Essays
+              </h1>
+              <span id="feedCountLabel" class="text-xs font-mono px-2 py-0.5 rounded-full bg-pill text-secondary-theme"></span>
+            </div>
+
+            <!-- Aspect Ratio Filter -->
+            <div class="flex items-center gap-1 p-1 rounded-full bg-subtle border border-subtle text-xs font-medium">
+              <button type="button" data-ratio-filter="all" class="ratio-btn px-3 py-1 rounded-full transition-colors">All</button>
+              <button type="button" data-ratio-filter="16:9" class="ratio-btn px-3 py-1 rounded-full transition-colors">16:9 Essay</button>
+              <button type="button" data-ratio-filter="9:16" class="ratio-btn px-3 py-1 rounded-full transition-colors">9:16 Dispatch</button>
+            </div>
+          </div>
+
+          <!-- Video Feed List -->
+          <div id="videoFeedContainer" class="divide-y divide-[var(--border-subtle)]"></div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="hidden py-16 text-center rounded-2xl border border-subtle bg-surface px-6">
+            <p class="editorial-title text-2xl font-semibold mb-2">No video stories match this view</p>
+            <p class="text-sm text-secondary-theme max-w-md mx-auto mb-5">
+              Try clearing your search query, switching topics, or publishing a new visual essay to Redium.
+            </p>
+            <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-full text-sm font-medium bg-pill text-primary-theme hover-subtle transition-colors">
+              Reset Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Editorial Rail (Staff Picks & Curated Shorts) -->
+        <aside class="space-y-8">
+          <div class="p-5 rounded-2xl border border-subtle bg-surface" style="box-shadow: var(--shadow-card);">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-primary-theme">
+                Staff Picks
+              </h2>
+            </div>
+            <div id="staffPicksList" class="space-y-4"></div>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-subtle bg-surface" style="box-shadow: var(--shadow-card);">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-primary-theme mb-3">
+              Vertical Dispatches (9:16)
+            </h2>
+            <p class="text-xs text-secondary-theme leading-relaxed mb-4">
+              Pocket-sized visual notes, field recordings, and studio typography studies.
+            </p>
+            <div id="verticalRailList" class="grid grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="px-1 text-xs text-muted-theme leading-relaxed space-y-2">
+            <p class="font-medium text-secondary-theme">Redium Editorial Studio</p>
+            <p>All claps, bookmarks, follows, comments, and published videos persist locally in your browser.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Interactive Video Reader / Watch Modal -->
+  <div id="watchModal" class="fixed inset-0 z-50 hidden overflow-y-auto" style="background: var(--modal-backdrop);" role="dialog" aria-modal="true" aria-labelledby="watchModalTitle">
+    <div class="min-h-screen px-3 sm:px-6 py-6 flex items-start justify-center">
+      <div class="modal-anim w-full max-w-6xl rounded-2xl border border-subtle bg-page overflow-hidden shadow-2xl">
+        <!-- Modal Top Bar -->
+        <div class="sticky top-0 z-20 flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-subtle backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="watchTopicBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-pill text-secondary-theme shrink-0"></span>
+            <span id="watchRatioBadge" class="text-xs font-mono text-muted-theme shrink-0"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="watchBookmarkBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-subtle hover-subtle transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              <span id="watchBookmarkLabel">Save</span>
+            </button>
+            <button id="closeWatchModalBtn" type="button" aria-label="Close video reader" class="p-2 rounded-full hover-subtle text-secondary-theme hover:text-primary-theme">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body: Video Player + Transcript/Notes & Comments -->
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,1fr)]">
+          <!-- Left: Editorial Video Reader -->
+          <div class="p-4 sm:p-8 border-b lg:border-b-0 lg:border-r border-subtle space-y-6">
+            <h2 id="watchModalTitle" class="editorial-title text-2xl sm:text-4xl font-semibold leading-tight text-primary-theme"></h2>
+
+            <!-- Author Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img id="watchAuthorAvatar" src="" alt="" class="w-10 h-10 rounded-full object-cover border border-subtle" onerror="this.src='https://placehold.co/80x80/222222/FFFFFF?text=R'" />
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span id="watchAuthorName" class="text-sm font-semibold text-primary-theme"></span>
+                    <button id="watchFollowBtn" type="button" class="text-xs font-medium px-2.5 py-0.5 rounded-full border transition-colors"></button>
+                  </div>
+                  <p id="watchMetaLine" class="text-xs text-secondary-theme"></p>
+                </div>
+              </div>
+
+              <!-- Clap Counter in Reader -->
+              <div class="relative flex items-center gap-2">
+                <span id="watchClapBurst" class="pointer-events-none absolute -top-6 left-3 text-xs font-mono font-semibold hidden" style="color: var(--accent);"></span>
+                <button id="watchClapBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-subtle hover-subtle text-sm font-medium transition-transform active:scale-95">
+                  <svg class="w-4 h-4" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+                  </svg>
+                  <span id="watchClapCount" class="font-mono text-xs">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom HTML5 / Canvas Video Stage -->
+            <div id="playerStageWrapper" class="relative rounded-2xl overflow-hidden bg-[#0E0E0E] border border-subtle">
+              <div id="playerAspectBox" class="relative w-full aspect-video mx-auto flex items-center justify-center">
+                <!-- Optional HTML5 video element for user-uploaded/URL videos -->
+                <video id="html5VideoPlayer" class="hidden w-full h-full object-cover" playsinline></video>
+                <!-- Procedural Generative Canvas Video Renderer -->
+                <canvas id="generativeCanvas" class="w-full h-full block"></canvas>
+
+                <!-- Center Play Overlay -->
+                <button
+                  id="centerPlayOverlayBtn"
+                  type="button"
+                  aria-label="Play or pause video"
+                  class="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/10 transition-colors group"
+                >
+                  <span class="w-16 h-16 rounded-full bg-white/95 text-[#191919] flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
+                    <svg id="centerPlayIcon" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Custom Player Controls -->
+              <div class="px-4 py-3 bg-[#141414]/95 text-white border-t border-white/10 space-y-2.5">
+                <input
+                  id="videoScrubber"
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="0"
+                  aria-label="Seek video timeline"
+                  class="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-white/20 accent-[#2EA043]"
+                />
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <div class="flex items-center gap-3">
+                    <button id="playerPlayPauseBtn" type="button" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 font-sans font-medium">
+                      Play
+                    </button>
+                    <span id="playerTimeDisplay">00:00 / 06:40</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button id="playerRateBtn" type="button" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20">
+                      1.0x
+                    </button>
+                    <button id="playerAudioBtn" type="button" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 font-sans">
+                      Ambient: Off
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Subtitle / Summary -->
+            <p id="watchSummary" class="font-serif text-lg leading-relaxed text-secondary-theme"></p>
+          </div>
+
+          <!-- Right: Transcript / Notes & Responses Column -->
+          <div class="flex flex-col max-h-[82vh] lg:max-h-[760px]">
+            <!-- Tabs -->
+            <div class="flex border-b border-subtle px-5 pt-3 gap-6 text-sm font-medium shrink-0">
+              <button type="button" data-drawer-tab="transcript" class="drawer-tab pb-3 border-b-2 transition-colors">
+                Transcript &amp; Notes
+              </button>
+              <button type="button" data-drawer-tab="comments" class="drawer-tab pb-3 border-b-2 transition-colors">
+                Responses (<span id="watchCommentCount">0</span>)
+              </button>
+            </div>
+
+            <!-- Transcript Panel -->
+            <div id="transcriptPanel" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+            <!-- Comments Panel -->
+            <div id="commentsPanel" class="hidden flex-col flex-1 min-h-0">
+              <div id="commentsList" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+              <form id="commentForm" class="p-4 border-t border-subtle bg-surface shrink-0 space-y-2.5">
+                <textarea
+                  id="commentInput"
+                  rows="2"
+                  placeholder="Share a thoughtful response to this essay..."
+                  class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-page border border-subtle text-primary-theme placeholder:text-muted-theme focus:outline-none resize-none"
+                  required
+                ></textarea>
+                <div class="flex justify-end">
+                  <button
+                    type="submit"
+                    class="px-4 py-1.5 rounded-full text-xs font-semibold text-white transition-colors"
+                    style="background-color: var(--accent);"
+                  >
+                    Respond
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publish Video Modal -->
+  <div id="publishModal" class="fixed inset-0 z-50 hidden overflow-y-auto" style="background: var(--modal-backdrop);" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+    <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+      <div class="modal-anim w-full max-w-xl rounded-2xl border border-subtle bg-page p-6 sm:p-8 shadow-2xl space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="publishModalTitle" class="editorial-title text-2xl font-semibold">Publish a Video Essay</h2>
+            <p class="text-xs text-secondary-theme mt-0.5">Add a generative visual essay or link an MP4/WebM video to your Redium feed.</p>
+          </div>
+          <button id="closePublishModalBtn" type="button" class="p-2 rounded-full hover-subtle text-secondary-theme">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="publishForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-secondary-theme mb-1.5">Headline</label>
+            <input id="pubTitle" type="text" required placeholder="e.g., Why Quiet Interfaces Outlast Loud Feeds" class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-medium text-secondary-theme mb-1.5">Creator / Channel</label>
+              <input id="pubAuthor" type="text" required placeholder="e.g., Clara Lindqvist" class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-secondary-theme mb-1.5">Topic</label>
+              <select id="pubTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none">
+                <option value="Design">Design</option>
+                <option value="Technology">Technology</option>
+                <option value="Cinema">Cinema</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Science">Science</option>
+                <option value="Culture">Culture</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-medium text-secondary-theme mb-1.5">Aspect Ratio</label>
+              <select id="pubRatio" class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none">
+                <option value="16:9">16:9 Editorial Essay</option>
+                <option value="9:16">9:16 Vertical Dispatch</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-secondary-theme mb-1.5">Duration (seconds)</label>
+              <input id="pubDuration" type="number" min="15" max="3600" value="240" class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-secondary-theme mb-1.5">Optional MP4/WebM Video URL (leaves blank for Canvas essay)</label>
+            <input id="pubVideoUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-secondary-theme mb-1.5">Editorial Deck / Summary</label>
+            <textarea id="pubSummary" rows="2" required placeholder="A brief, thoughtful thesis for readers..." class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-secondary-theme mb-1.5">Transcript Notes (one line per beat)</label>
+            <textarea id="pubTranscript" rows="3" placeholder="00:00 — Opening thesis&#10;01:15 — Historical context&#10;03:00 — Closing synthesis" class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-subtle text-sm text-primary-theme focus:outline-none resize-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button type="button" id="cancelPublishBtn" class="px-4 py-2 rounded-full text-sm font-medium bg-pill text-secondary-theme hover-subtle">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent);">
+              Publish to Redium
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * Redium Editorial Video Platform
+     * Single-file application with multi-theme support, generative Canvas video
+     * essays, HTML5 video fallback, claps, bookmarks, following, comments,
+     * publish modal, and localStorage persistence.
+     */
+    (function () {
+      const STORAGE_KEY = 'redium_state_v1';
+
+      const TOPICS = ['All', 'Design', 'Technology', 'Cinema', 'Philosophy', 'Science', 'Culture'];
+
+      const CREATORS = [
+        {
+          id: 'clara',
+          name: 'Clara Lindqvist',
+          handle: '@claralind',
+          role: 'Type & Spatial Systems',
+          avatar: 'https://placehold.co/120x120/1F2937/F9FAFB?text=CL',
+          accent: '#1A8917',
+        },
+        {
+          id: 'devon',
+          name: 'Devon Okafor',
+          handle: '@devonfilm',
+          role: 'Essayist & Colorist',
+          avatar: 'https://placehold.co/120x120/3B2F2F/FBF8F1?text=DO',
+          accent: '#C25934',
+        },
+        {
+          id: 'hana',
+          name: 'Hana Takahashi',
+          handle: '@hanawaves',
+          role: 'Acoustic Historian',
+          avatar: 'https://placehold.co/120x120/1D3557/F1FAEE?text=HT',
+          accent: '#2B6CB0',
+        },
+        {
+          id: 'mateo',
+          name: 'Mateo Villalobos',
+          handle: '@mateov',
+          role: 'Computation & Craft',
+          avatar: 'https://placehold.co/120x120/2D3748/EDF2F7?text=MV',
+          accent: '#6B46C1',
+        },
+      ];
+
+      const SEED_VIDEOS = [
+        {
+          id: 'vid-1',
+          title: 'The Quiet Architecture of Editorial Grids',
+          subtitle: 'Why generous margins and disciplined rhythm still outperform algorithmic clutter.',
+          creatorId: 'clara',
+          topic: 'Design',
+          ratio: '16:9',
+          durationSec: 400,
+          publishedLabel: '2 days ago',
+          staffPick: true,
+          claps: 412,
+          videoUrl: '',
+          palette: ['#132A13', '#31572C', '#90A955', '#ECF39E'],
+          transcript: [
+            { time: '00:00', text: 'Before a single word is read, whitespace negotiates trust between writer and viewer.' },
+            { time: '01:40', text: 'Swiss modernism treated proportions as ethics—clarity without theatricality.' },
+            { time: '03:20', text: 'Modern feeds compress everything into uniform cards, erasing hierarchy and pause.' },
+            { time: '05:10', text: 'Video essays recover that cadence when framed like a folio rather than a billboard.' },
+          ],
+          comments: [
+            { id: 'c1', author: 'Soren K.', text: 'The pacing of that 01:40 grid comparison made me rethink my portfolio.', time: '1d ago' },
+          ],
+        },
+        {
+          id: 'vid-2',
+          title: 'Kodak 2383 & The Memory of Dusk',
+          subtitle: 'A visual study of halation, shadow grain, and why print emulation feels nostalgic.',
+          creatorId: 'devon',
+          topic: 'Cinema',
+          ratio: '16:9',
+          durationSec: 525,
+          publishedLabel: '4 days ago',
+          staffPick: true,
+          claps: 628,
+          videoUrl: '',
+          palette: ['#2B193D', '#6A2C70', '#B83B5E', '#F08A5D'],
+          transcript: [
+            { time: '00:00', text: 'Photochemical stock does not clip highlights; it blooms them into memory.' },
+            { time: '02:30', text: 'Notice how emerald midtones stay anchored while tungsten lamps soften.' },
+            { time: '06:15', text: 'Color grading is less about accuracy and more about emotional continuity.' },
+          ],
+          comments: [
+            { id: 'c2', author: 'Nadia R.', text: 'Bookmarking this for every grading session this winter.', time: '2d ago' },
+          ],
+        },
+        {
+          id: 'vid-3',
+          title: 'Pocket Note: Tape Loops in Rain',
+          subtitle: 'A 9:16 field dispatch recorded on a four-track cassette outside a Kyoto tea house.',
+          creatorId: 'hana',
+          topic: 'Culture',
+          ratio: '9:16',
+          durationSec: 94,
+          publishedLabel: '5 days ago',
+          staffPick: false,
+          claps: 289,
+          videoUrl: '',
+          palette: ['#0F2027', '#203A43', '#2C5364', '#A8DADC'],
+          transcript: [
+            { time: '00:00', text: 'Spliced magnetic tape repeats a four-bar phrase as roof runoff builds.' },
+            { time: '00:55', text: 'Imperfection becomes a landmark you can return to.' },
+          ],
+          comments: [],
+        },
+        {
+          id: 'vid-4',
+          title: 'Local-First Software as Heirloom Tools',
+          subtitle: 'Designing applications that respect ownership, offline durability, and calm speed.',
+          creatorId: 'mateo',
+          topic: 'Technology',
+          ratio: '16:9',
+          durationSec: 610,
+          publishedLabel: '1 week ago',
+          staffPick: true,
+          claps: 534,
+          videoUrl: '',
+          palette: ['#1A1C2C', '#5D54A4', '#9D65C9', '#F4F5DB'],
+          transcript: [
+            { time: '00:00', text: 'Latency is a cultural signal: instant feedback feels like an extension of thought.' },
+            { time: '04:00', text: 'When your notes and media live in your browser, permanence stops being a feature.' },
+            { time: '08:40', text: 'Small, resilient tools age like hand planes.' },
+          ],
+          comments: [],
+        },
+        {
+          id: 'vid-5',
+          title: 'Marginalia: On Leaving Room to Doubt',
+          subtitle: 'A vertical philosophy sketch exploring Montaigne’s "Que sais-je?" in an age of certainty.',
+          creatorId: 'clara',
+          topic: 'Philosophy',
+          ratio: '9:16',
+          durationSec: 118,
+          publishedLabel: '1 week ago',
+          staffPick: false,
+          claps: 195,
+          videoUrl: '',
+          palette: ['#3D2C2E', '#7F5539', '#B08968', '#EDE0D4'],
+          transcript: [
+            { time: '00:00', text: 'Essays began as trials—attempts, not verdicts.' },
+            { time: '01:20', text: 'A question mark is often the most honest conclusion.' },
+          ],
+          comments: [],
+        },
+        {
+          id: 'vid-6',
+          title: 'Harmonics of Deep Ocean Telemetry',
+          subtitle: 'Translating hydrophone arrays into slow-moving spectral cartography.',
+          creatorId: 'hana',
+          topic: 'Science',
+          ratio: '16:9',
+          durationSec: 465,
+          publishedLabel: '2 weeks ago',
+          staffPick: false,
+          claps: 341,
+          videoUrl: '',
+          palette: ['#081C24', '#0B4F6C', '#01BAEF', '#90E0EF'],
+          transcript: [
+            { time: '00:00', text: 'Sub-bass frequencies travel thousands of kilometers across thermoclines.' },
+            { time: '03:45', text: 'Sonification reveals patterns that raw spreadsheets conceal.' },
+          ],
+          comments: [],
+        },
+      ];
+
+      function createDefaultState() {
+        return {
+          theme: 'light',
+          feedMode: 'for-you',
+          activeTopic: 'All',
+          ratioFilter: 'all',
+          searchQuery: '',
+          sidebarOpen: true,
+          videos: SEED_VIDEOS,
+          bookmarks: ['vid-1'],
+          following: ['clara'],
+          userClaps: {},
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...createDefaultState(),
+            ...parsed,
+            videos: Array.isArray(parsed.videos) && parsed.videos.length ? parsed.videos : SEED_VIDEOS,
+          };
+        } catch (err) {
+          console.warn('Failed to load Redium state, resetting.', err);
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let activeVideoId = null;
+      let isPlaying = false;
+      let playheadSec = 0;
+      let playbackRate = 1.0;
+      let lastFrameTs = null;
+      let rafId = null;
+      let audioCtx = null;
+      let ambientGain = null;
+      let isAmbientOn = false;
+      let activeDrawerTab = 'transcript';
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Could not save state to localStorage.', err);
+        }
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast-anim px-4 py-2.5 rounded-full text-xs font-medium text-white shadow-lg';
+        el.style.backgroundColor = '#191919';
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 2400);
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function getCreator(creatorId) {
+        return CREATORS.find((c) => c.id === creatorId) || CREATORS[0];
+      }
+
+      function getTotalClaps(video) {
+        return video.claps + (state.userClaps[video.id] || 0);
+      }
+
+      // Theme Management
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          const active = btn.dataset.themeBtn === theme;
+          btn.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
+          btn.style.boxShadow = active ? '0 1px 3px rgba(0,0,0,0.14)' : 'none';
+        });
+        saveState();
+      }
+
+      // Ambient Web Audio Synthesizer (no external audio URLs)
+      function toggleAmbientAudio() {
+        try {
+          if (!isAmbientOn) {
+            if (!audioCtx) {
+              const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new AudioContextClass();
+              const osc1 = audioCtx.createOscillator();
+              const osc2 = audioCtx.createOscillator();
+              ambientGain = audioCtx.createGain();
+              osc1.type = 'sine';
+              osc2.type = 'triangle';
+              osc1.frequency.value = 110;
+              osc2.frequency.value = 164.81;
+              ambientGain.gain.value = 0.035;
+              osc1.connect(ambientGain);
+              osc2.connect(ambientGain);
+              ambientGain.connect(audioCtx.destination);
+              osc1.start();
+              osc2.start();
+            } else if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            ambientGain.gain.setTargetAtTime(0.035, audioCtx.currentTime, 0.15);
+            isAmbientOn = true;
+          } else {
+            if (ambientGain && audioCtx) {
+              ambientGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.1);
+            }
+            isAmbientOn = false;
+          }
+          document.getElementById('playerAudioBtn').textContent = isAmbientOn ? 'Ambient: On' : 'Ambient: Off';
+        } catch (err) {
+          showToast('Audio unavailable in this browser context.');
+        }
+      }
+
+      // Procedural Canvas Thumbnail & Video Renderer
+      function renderCanvasFrame(canvas, video, elapsedSec, isThumb = false) {
+        if (!canvas || !video) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width || (video.ratio === '9:16' ? 320 : 640)));
+        const h = Math.max(1, Math.floor(rect.height || (video.ratio === '9:16' ? 568 : 360)));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext('2d');
+        const palette = video.palette || ['#191919', '#3B4252', '#88C0D0', '#ECEFF4'];
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, palette[0]);
+        grad.addColorStop(0.55, palette[1]);
+        grad.addColorStop(1, palette[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Moving editorial orbs
+        const t = elapsedSec * 0.45;
+        for (let i = 0; i < 3; i++) {
+          const cx = w * (0.5 + 0.32 * Math.cos(t + i * 2.1));
+          const cy = h * (0.5 + 0.28 * Math.sin(t * 0.8 + i * 1.7));
+          const radius = Math.max(w, h) * (0.22 + i * 0.06);
+          const radial = ctx.createRadialGradient(cx, cy, 4, cx, cy, radius);
+          radial.addColorStop(0, palette[3] + '55');
+          radial.addColorStop(1, 'transparent');
+          ctx.fillStyle = radial;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle editorial framing lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+
+        if (!isThumb) {
+          // Lower-third editorial caption in player
+          const activeBeat = (video.transcript || []).find((line, idx, arr) => {
+            const [mm, ss] = line.time.split(':').map(Number);
+            const start = mm * 60 + ss;
+            const next = arr[idx + 1] ? arr[idx + 1].time.split(':').map(Number)[0] * 60 + arr[idx + 1].time.split(':').map(Number)[1] : video.durationSec;
+            return elapsedSec >= start && elapsedSec < next;
+          }) || (video.transcript && video.transcript[0]);
+
+          if (activeBeat) {
+            ctx.fillStyle = 'rgba(12,12,12,0.68)';
+            const boxH = 54;
+            ctx.fillRect(24, h - boxH - 24, w - 48, boxH);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'italic 16px Newsreader, Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(activeBeat.text.slice(0, 86), w / 2, h - boxH / 2 - 24);
+          }
+        }
+      }
+
+      function renderAllThumbnails() {
+        document.querySelectorAll('canvas[data-thumb-id]').forEach((canvas) => {
+          const vid = state.videos.find((v) => v.id === canvas.dataset.thumbId);
+          if (vid) renderCanvasFrame(canvas, vid, 1.2, true);
+        });
+      }
+
+      // Filtering Logic
+      function getFilteredVideos() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.videos.filter((v) => {
+          const creator = getCreator(v.creatorId);
+          if (state.feedMode === 'bookmarks' && !state.bookmarks.includes(v.id)) return false;
+          if (state.feedMode === 'following' && !state.following.includes(v.creatorId)) return false;
+          if (state.activeTopic !== 'All' && v.topic !== state.activeTopic) return false;
+          if (state.ratioFilter !== 'all' && v.ratio !== state.ratioFilter) return false;
+          if (q) {
+            const hay = `${v.title} ${v.subtitle} ${v.topic} ${creator.name} ${creator.handle}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      // Rendering UI
+      function renderTopics() {
+        const bar = document.getElementById('topicPillsBar');
+        bar.innerHTML = TOPICS.map((topic) => {
+          const active = state.activeTopic === topic;
+          return `
+            <button
+              type="button"
+              data-topic="${topic}"
+              class="topic-pill shrink-0 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors"
+              style="background-color: ${active ? 'var(--bg-pill-active)' : 'var(--bg-pill)'}; color: ${active ? 'var(--text-pill-active)' : 'var(--text-secondary)'};"
+            >
+              ${topic}
+            </button>
+          `;
+        }).join('');
+
+        const sidebarList = document.getElementById('sidebarTopicsList');
+        sidebarList.innerHTML = TOPICS.filter((t) => t !== 'All').map((topic) => {
+          const active = state.activeTopic === topic;
+          return `
+            <button
+              type="button"
+              data-topic="${topic}"
+              class="topic-pill px-2.5 py-1 rounded-full text-xs font-medium transition-colors"
+              style="background-color: ${active ? 'var(--bg-pill-active)' : 'var(--bg-pill)'}; color: ${active ? 'var(--text-pill-active)' : 'var(--text-secondary)'};"
+            >
+              ${topic}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderSidebarCreators() {
+        const container = document.getElementById('sidebarCreatorsList');
+        container.innerHTML = CREATORS.map((c) => {
+          const isFollowing = state.following.includes(c.id);
+          return `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${c.avatar}" alt="${c.name}" class="w-8 h-8 rounded-full object-cover border border-subtle shrink-0" onerror="this.src='https://placehold.co/80x80/222222/FFFFFF?text=R'" />
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold truncate text-primary-theme">${c.name}</p>
+                  <p class="text-[11px] truncate text-muted-theme">${c.role}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-follow-creator="${c.id}"
+                class="text-[11px] font-medium px-2.5 py-1 rounded-full border shrink-0 transition-colors"
+                style="border-color: ${isFollowing ? 'var(--accent)' : 'var(--border-subtle)'}; color: ${isFollowing ? 'var(--accent)' : 'var(--text-secondary)'};"
+              >
+                ${isFollowing ? 'Following' : 'Follow'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFeed() {
+        const videos = getFilteredVideos();
+        const container = document.getElementById('videoFeedContainer');
+        const emptyState = document.getElementById('emptyState');
+
+        const headingMap = {
+          'for-you': state.activeTopic === 'All' ? 'Recommended Video Essays' : `${state.activeTopic} Video Essays`,
+          following: 'Following Channels',
+          bookmarks: 'Your Reading & Watch List',
+        };
+        document.getElementById('feedHeading').textContent = headingMap[state.feedMode] || 'Video Essays';
+        document.getElementById('feedCountLabel').textContent = `${videos.length} ${videos.length === 1 ? 'story' : 'stories'}`;
+
+        document.querySelectorAll('.ratio-btn').forEach((btn) => {
+          const active = btn.dataset.ratioFilter === state.ratioFilter;
+          btn.style.backgroundColor = active ? 'var(--bg-pill-active)' : 'transparent';
+          btn.style.color = active ? 'var(--text-pill-active)' : 'var(--text-secondary)';
+        });
+
+        document.querySelectorAll('.feed-mode-btn').forEach((btn) => {
+          const active = btn.dataset.feedMode === state.feedMode;
+          btn.style.backgroundColor = active ? 'var(--bg-subtle)' : 'transparent';
+          btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+        });
+
+        document.getElementById('bookmarkCountBadge').textContent = state.bookmarks.length;
+        document.getElementById('sidebarBookmarkBadge').textContent = state.bookmarks.length;
+        document.getElementById('followingCountBadge').textContent = state.following.length;
+
+        if (!videos.length) {
+          container.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        container.innerHTML = videos.map((v) => {
+          const creator = getCreator(v.creatorId);
+          const bookmarked = state.bookmarks.includes(v.id);
+          const claps = getTotalClaps(v);
+          const isVertical = v.ratio === '9:16';
+
+          return `
+            <article class="py-7 flex flex-col sm:flex-row gap-5 sm:gap-7 items-start group">
+              <div class="flex-1 min-w-0 space-y-2.5">
+                <!-- Creator Row -->
+                <div class="flex items-center gap-2 text-xs text-secondary-theme">
+                  <img src="${creator.avatar}" alt="${creator.name}" class="w-6 h-6 rounded-full object-cover border border-subtle" onerror="this.src='https://placehold.co/80x80/222222/FFFFFF?text=R'" />
+                  <span class="font-medium text-primary-theme">${creator.name}</span>
+                  <span>·</span>
+                  <span>${v.publishedLabel}</span>
+                  ${v.staffPick ? '<span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-pill text-primary-theme">Staff Pick</span>' : ''}
+                </div>
+
+                <!-- Headline & Deck -->
+                <button type="button" data-open-video="${v.id}" class="text-left block group/title focus:outline-none">
+                  <h2 class="editorial-title text-xl sm:text-2xl font-semibold leading-snug text-primary-theme group-hover/title:underline decoration-1 underline-offset-4">
+                    ${v.title}
+                  </h2>
+                  <p class="mt-1 text-sm text-secondary-theme line-clamp-2 leading-relaxed">
+                    ${v.subtitle}
+                  </p>
+                </button>
+
+                <!-- Meta & Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2 text-xs text-secondary-theme">
+                    <span class="px-2.5 py-0.5 rounded-full bg-pill font-medium">${v.topic}</span>
+                    <span class="font-mono">${formatDuration(v.durationSec)}</span>
+                    <span class="font-mono text-muted-theme">${v.ratio}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-clap-video="${v.id}"
+                      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono hover-subtle border border-subtle transition-transform active:scale-95"
+                      title="Clap for this video"
+                    >
+                      <span style="color: var(--accent);">👏</span>
+                      <span>${claps}</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-bookmark-video="${v.id}"
+                      class="p-1.5 rounded-full hover-subtle transition-colors"
+                      title="${bookmarked ? 'Remove bookmark' : 'Bookmark video'}"
+                      style="color: ${bookmarked ? 'var(--accent)' : 'var(--text-secondary)'};"
+                    >
+                      <svg class="w-4 h-4" fill="${bookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Preview Card (16:9 or 9:16) -->
+              <button
+                type="button"
+                data-open-video="${v.id}"
+                class="relative overflow-hidden rounded-xl border border-subtle bg-[#111] shrink-0 focus:outline-none group/thumb ${isVertical ? 'w-28 sm:w-32 aspect-[9/16] mx-auto sm:mx-0' : 'w-full sm:w-56 aspect-video'}"
+              >
+                ${v.videoUrl
+                  ? `<video src="${v.videoUrl}" class="w-full h-full object-cover" muted preload="metadata"></video>`
+                  : `<canvas data-thumb-id="${v.id}" class="w-full h-full block"></canvas>`
+                }
+                <div class="absolute inset-0 bg-black/15 group-hover/thumb:bg-black/5 transition-colors flex items-center justify-center">
+                  <span class="w-10 h-10 rounded-full bg-black/65 text-white flex items-center justify-center backdrop-blur-sm group-hover/thumb:scale-105 transition-transform">
+                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/75 text-white text-[10px] font-mono">
+                  ${formatDuration(v.durationSec)}
+                </span>
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        renderAllThumbnails();
+      }
+
+      function renderRightRail() {
+        const staffPicks = state.videos.filter((v) => v.staffPick).slice(0, 3);
+        document.getElementById('staffPicksList').innerHTML = staffPicks.map((v, i) => {
+          const creator = getCreator(v.creatorId);
+          return `
+            <button type="button" data-open-video="${v.id}" class="w-full text-left flex items-start gap-3 group focus:outline-none">
+              <span class="font-mono text-xs text-muted-theme pt-0.5">0${i + 1}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <img src="${creator.avatar}" alt="${creator.name}" class="w-4 h-4 rounded-full object-cover" onerror="this.src='https://placehold.co/40x40/222222/FFFFFF?text=R'" />
+                  <span class="text-[11px] font-medium text-secondary-theme truncate">${creator.name}</span>
+                </div>
+                <p class="editorial-title text-sm font-semibold leading-snug group-hover:underline">${v.title}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const verticals = state.videos.filter((v) => v.ratio === '9:16').slice(0, 2);
+        document.getElementById('verticalRailList').innerHTML = verticals.map((v) => `
+          <button type="button" data-open-video="${v.id}" class="relative aspect-[9/16] rounded-xl overflow-hidden border border-subtle group focus:outline-none">
+            <canvas data-thumb-id="${v.id}" class="w-full h-full block"></canvas>
+            <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 to-transparent text-left">
+              <p class="text-[11px] font-medium text-white line-clamp-2 leading-tight">${v.title}</p>
+            </div>
+          </button>
+        `).join('');
+
+        renderAllThumbnails();
+      }
+
+      // Watch Modal & Playback Engine
+      function openWatchModal(videoId) {
+        const video = state.videos.find((v) => v.id === videoId);
+        if (!video) return;
+        activeVideoId = video.id;
+        playheadSec = 0;
+        isPlaying = false;
+        playbackRate = 1.0;
+
+        const creator = getCreator(video.creatorId);
+        document.getElementById('watchTopicBadge').textContent = video.topic;
+        document.getElementById('watchRatioBadge').textContent = `${video.ratio} · ${formatDuration(video.durationSec)}`;
+        document.getElementById('watchModalTitle').textContent = video.title;
+        document.getElementById('watchSummary').textContent = video.subtitle;
+        document.getElementById('watchAuthorAvatar').src = creator.avatar;
+        document.getElementById('watchAuthorName').textContent = creator.name;
+        document.getElementById('watchMetaLine').textContent = `${creator.handle} · ${video.publishedLabel}`;
+
+        const aspectBox = document.getElementById('playerAspectBox');
+        if (video.ratio === '9:16') {
+          aspectBox.className = 'relative w-full max-w-[360px] aspect-[9/16] mx-auto flex items-center justify-center';
+        } else {
+          aspectBox.className = 'relative w-full aspect-video mx-auto flex items-center justify-center';
+        }
+
+        const html5Video = document.getElementById('html5VideoPlayer');
+        const canvas = document.getElementById('generativeCanvas');
+        if (video.videoUrl) {
+          html5Video.src = video.videoUrl;
+          html5Video.classList.remove('hidden');
+          canvas.classList.add('hidden');
+        } else {
+          html5Video.pause();
+          html5Video.removeAttribute('src');
+          html5Video.classList.add('hidden');
+          canvas.classList.remove('hidden');
+        }
+
+        syncWatchMetaButtons(video);
+        renderTranscriptAndComments(video);
+        setDrawerTab('transcript');
+        updatePlayerUI(video);
+
+        document.getElementById('watchModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+          if (!video.videoUrl) renderCanvasFrame(canvas, video, 0, false);
+        });
+      }
+
+      function closeWatchModal() {
+        pausePlayback();
+        activeVideoId = null;
+        document.getElementById('watchModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function syncWatchMetaButtons(video) {
+        const isFollowing = state.following.includes(video.creatorId);
+        const followBtn = document.getElementById('watchFollowBtn');
+        followBtn.textContent = isFollowing ? 'Following' : 'Follow';
+        followBtn.style.borderColor = isFollowing ? 'var(--accent)' : 'var(--border-subtle)';
+        followBtn.style.color = isFollowing ? 'var(--accent)' : 'var(--text-primary)';
+
+        const bookmarked = state.bookmarks.includes(video.id);
+        document.getElementById('watchBookmarkLabel').textContent = bookmarked ? 'Saved' : 'Save';
+        document.getElementById('watchClapCount').textContent = getTotalClaps(video);
+      }
+
+      function renderTranscriptAndComments(video) {
+        const tPanel = document.getElementById('transcriptPanel');
+        const beats = video.transcript && video.transcript.length
+          ? video.transcript
+          : [{ time: '00:00', text: video.subtitle }];
+
+        tPanel.innerHTML = beats.map((beat) => `
+          <button
+            type="button"
+            data-seek-time="${beat.time}"
+            class="w-full text-left p-3 rounded-xl border border-subtle hover-subtle transition-colors flex items-start gap-3"
+          >
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-pill shrink-0" style="color: var(--accent);">${beat.time}</span>
+            <p class="font-serif text-sm leading-relaxed text-primary-theme">${beat.text}</p>
+          </button>
+        `).join('');
+
+        const comments = video.comments || [];
+        document.getElementById('watchCommentCount').textContent = comments.length;
+        const cList = document.getElementById('commentsList');
+        cList.innerHTML = comments.length
+          ? comments.map((c) => `
+              <div class="p-3.5 rounded-xl bg-surface border border-subtle space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-primary-theme">${c.author}</span>
+                  <span class="text-muted-theme">${c.time}</span>
+                </div>
+                <p class="text-sm text-secondary-theme leading-relaxed">${c.text}</p>
+              </div>
+            `).join('')
+          : '<p class="text-sm text-muted-theme text-center py-8">No responses yet. Start the conversation below.</p>';
+      }
+
+      function setDrawerTab(tab) {
+        activeDrawerTab = tab;
+        document.querySelectorAll('.drawer-tab').forEach((btn) => {
+          const active = btn.dataset.drawerTab === tab;
+          btn.style.borderColor = active ? 'var(--text-primary)' : 'transparent';
+          btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+        });
+        document.getElementById('transcriptPanel').classList.toggle('hidden', tab !== 'transcript');
+        const commentsPanel = document.getElementById('commentsPanel');
+        commentsPanel.classList.toggle('hidden', tab !== 'comments');
+        commentsPanel.classList.toggle('flex', tab === 'comments');
+      }
+
+      function updatePlayerUI(video) {
+        const scrubber = document.getElementById('videoScrubber');
+        scrubber.value = Math.round((playheadSec / Math.max(1, video.durationSec)) * 1000);
+        document.getElementById('playerTimeDisplay').textContent =
+          `${formatDuration(playheadSec)} / ${formatDuration(video.durationSec)}`;
+        document.getElementById('playerPlayPauseBtn').textContent = isPlaying ? 'Pause' : 'Play';
+        document.getElementById('playerRateBtn').textContent = `${playbackRate.toFixed(1)}x`;
+        document.getElementById('centerPlayOverlayBtn').classList.toggle('opacity-0', isPlaying);
+        document.getElementById('centerPlayOverlayBtn').classList.toggle('pointer-events-none', isPlaying);
+      }
+
+      function playbackLoop(ts) {
+        if (!isPlaying || !activeVideoId) return;
+        const video = state.videos.find((v) => v.id === activeVideoId);
+        if (!video) return;
+
+        if (lastFrameTs !== null) {
+          const dt = (ts - lastFrameTs) / 1000;
+          if (video.videoUrl) {
+            const el = document.getElementById('html5VideoPlayer');
+            playheadSec = el.currentTime || 0;
+          } else {
+            playheadSec += dt * playbackRate;
+            if (playheadSec >= video.durationSec) {
+              playheadSec = video.durationSec;
+              pausePlayback();
+            }
+            renderCanvasFrame(document.getElementById('generativeCanvas'), video, playheadSec, false);
+          }
+        }
+        lastFrameTs = ts;
+        updatePlayerUI(video);
+        rafId = requestAnimationFrame(playbackLoop);
+      }
+
+      function startPlayback() {
+        const video = state.videos.find((v) => v.id === activeVideoId);
+        if (!video) return;
+        isPlaying = true;
+        lastFrameTs = null;
+        if (video.videoUrl) {
+          const el = document.getElementById('html5VideoPlayer');
+          el.playbackRate = playbackRate;
+          el.play().catch(() => {});
+        }
+        updatePlayerUI(video);
+        rafId = requestAnimationFrame(playbackLoop);
+      }
+
+      function pausePlayback() {
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        const el = document.getElementById('html5VideoPlayer');
+        if (el && !el.paused) el.pause();
+        const video = state.videos.find((v) => v.id === activeVideoId);
+        if (video) updatePlayerUI(video);
+      }
+
+      function clapVideo(videoId, showBurstEl = null) {
+        const video = state.videos.find((v) => v.id === videoId);
+        if (!video) return;
+        const current = state.userClaps[videoId] || 0;
+        if (current >= 50) {
+          showToast('Max 50 claps per story reached.');
+          return;
+        }
+        state.userClaps[videoId] = current + 1;
+        saveState();
+        renderFeed();
+        if (activeVideoId === videoId) syncWatchMetaButtons(video);
+        if (showBurstEl) {
+          showBurstEl.textContent = `+${current + 1}`;
+          showBurstEl.classList.remove('hidden', 'clap-burst');
+          void showBurstEl.offsetWidth;
+          showBurstEl.classList.add('clap-burst');
+        }
+      }
+
+      function toggleBookmark(videoId) {
+        const idx = state.bookmarks.indexOf(videoId);
+        if (idx >= 0) {
+          state.bookmarks.splice(idx, 1);
+          showToast('Removed from reading list.');
+        } else {
+          state.bookmarks.push(videoId);
+          showToast('Saved to reading list.');
+        }
+        saveState();
+        renderFeed();
+        const video = state.videos.find((v) => v.id === videoId);
+        if (video && activeVideoId === videoId) syncWatchMetaButtons(video);
+      }
+
+      function toggleFollow(creatorId) {
+        const idx = state.following.indexOf(creatorId);
+        const creator = getCreator(creatorId);
+        if (idx >= 0) {
+          state.following.splice(idx, 1);
+          showToast(`Unfollowed ${creator.name}`);
+        } else {
+          state.following.push(creatorId);
+          showToast(`Following ${creator.name}`);
+        }
+        saveState();
+        renderSidebarCreators();
+        renderFeed();
+        const activeVid = state.videos.find((v) => v.id === activeVideoId);
+        if (activeVid) syncWatchMetaButtons(activeVid);
+      }
+
+      // Event Wiring
+      function bindEvents() {
+        // Theme switcher
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn));
+        });
+
+        // Brand reset
+        document.getElementById('brandHomeBtn').addEventListener('click', () => {
+          state.feedMode = 'for-you';
+          state.activeTopic = 'All';
+          state.ratioFilter = 'all';
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('clearSearchBtn').classList.add('hidden');
+          saveState();
+          renderTopics();
+          renderFeed();
+        });
+
+        // Search
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+          renderFeed();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          state.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          renderFeed();
+        });
+
+        // Sidebar toggle (desktop + mobile)
+        const mobileBackdrop = document.getElementById('mobileSidebarBackdrop');
+        document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+          if (window.innerWidth >= 1024) {
+            state.sidebarOpen = !state.sidebarOpen;
+            document.getElementById('leftSidebar').classList.toggle('hidden', !state.sidebarOpen);
+            saveState();
+          } else {
+            const target = document.getElementById('mobileSidebarContent');
+            target.innerHTML = '';
+            const desktopSide = document.getElementById('leftSidebar').firstElementChild;
+            if (desktopSide) target.innerHTML = desktopSide.innerHTML;
+            mobileBackdrop.classList.remove('hidden');
+          }
+        });
+        document.getElementById('closeMobileSidebarBtn').addEventListener('click', () => mobileBackdrop.classList.add('hidden'));
+        mobileBackdrop.addEventListener('click', (e) => {
+          if (e.target === mobileBackdrop) mobileBackdrop.classList.add('hidden');
+        });
+
+        // Delegated clicks for topics, feed modes, ratios, cards, claps, bookmarks, follows
+        document.addEventListener('click', (e) => {
+          const topicBtn = e.target.closest('[data-topic]');
+          if (topicBtn) {
+            state.activeTopic = topicBtn.dataset.topic;
+            state.feedMode = 'for-you';
+            saveState();
+            renderTopics();
+            renderFeed();
+            mobileBackdrop.classList.add('hidden');
+            return;
+          }
+
+          const modeBtn = e.target.closest('[data-feed-mode]');
+          if (modeBtn) {
+            state.feedMode = modeBtn.dataset.feedMode;
+            saveState();
+            renderFeed();
+            mobileBackdrop.classList.add('hidden');
+            return;
+          }
+
+          const ratioBtn = e.target.closest('[data-ratio-filter]');
+          if (ratioBtn) {
+            state.ratioFilter = ratioBtn.dataset.ratioFilter;
+            saveState();
+            renderFeed();
+            return;
+          }
+
+          const followBtn = e.target.closest('[data-follow-creator]');
+          if (followBtn) {
+            toggleFollow(followBtn.dataset.followCreator);
+            return;
+          }
+
+          const clapBtn = e.target.closest('[data-clap-video]');
+          if (clapBtn) {
+            clapVideo(clapBtn.dataset.clapVideo);
+            return;
+          }
+
+          const bookmarkBtn = e.target.closest('[data-bookmark-video]');
+          if (bookmarkBtn) {
+            toggleBookmark(bookmarkBtn.dataset.bookmarkVideo);
+            return;
+          }
+
+          const openBtn = e.target.closest('[data-open-video]');
+          if (openBtn) {
+            openWatchModal(openBtn.dataset.openVideo);
+          }
+        });
+
+        document.getElementById('bookmarksFilterBtn').addEventListener('click', () => {
+          state.feedMode = state.feedMode === 'bookmarks' ? 'for-you' : 'bookmarks';
+          saveState();
+          renderFeed();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.feedMode = 'for-you';
+          state.activeTopic = 'All';
+          state.ratioFilter = 'all';
+          state.searchQuery = '';
+          searchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          saveState();
+          renderTopics();
+          renderFeed();
+        });
+
+        // Watch modal controls
+        document.getElementById('closeWatchModalBtn').addEventListener('click', closeWatchModal);
+        document.getElementById('watchModal').addEventListener('click', (e) => {
+          if (e.target.id === 'watchModal') closeWatchModal();
+        });
+
+        document.getElementById('playerPlayPauseBtn').addEventListener('click', () => isPlaying ? pausePlayback() : startPlayback());
+        document.getElementById('centerPlayOverlayBtn').addEventListener('click', startPlayback);
+
+        document.getElementById('playerRateBtn').addEventListener('click', () => {
+          const rates = [1.0, 1.25, 1.5, 2.0];
+          playbackRate = rates[(rates.indexOf(playbackRate) + 1) % rates.length];
+          const video = state.videos.find((v) => v.id === activeVideoId);
+          if (video && video.videoUrl) document.getElementById('html5VideoPlayer').playbackRate = playbackRate;
+          if (video) updatePlayerUI(video);
+        });
+
+        document.getElementById('playerAudioBtn').addEventListener('click', toggleAmbientAudio);
+
+        document.getElementById('videoScrubber').addEventListener('input', (e) => {
+          const video = state.videos.find((v) => v.id === activeVideoId);
+          if (!video) return;
+          const pct = Number(e.target.value) / 1000;
+          playheadSec = pct * video.durationSec;
+          if (video.videoUrl) {
+            document.getElementById('html5VideoPlayer').currentTime = playheadSec;
+          } else {
+            renderCanvasFrame(document.getElementById('generativeCanvas'), video, playheadSec, false);
+          }
+          updatePlayerUI(video);
+        });
+
+        document.getElementById('transcriptPanel').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-seek-time]');
+          if (!btn || !activeVideoId) return;
+          const video = state.videos.find((v) => v.id === activeVideoId);
+          if (!video) return;
+          const [mm, ss] = btn.dataset.seekTime.split(':').map(Number);
+          playheadSec = Math.min(video.durationSec, mm * 60 + ss);
+          if (video.videoUrl) {
+            document.getElementById('html5VideoPlayer').currentTime = playheadSec;
+          } else {
+            renderCanvasFrame(document.getElementById('generativeCanvas'), video, playheadSec, false);
+          }
+          updatePlayerUI(video);
+          startPlayback();
+        });
+
+        document.querySelectorAll('.drawer-tab').forEach((btn) => {
+          btn.addEventListener('click', () => setDrawerTab(btn.dataset.drawerTab));
+        });
+
+        document.getElementById('watchClapBtn').addEventListener('click', () => {
+          if (activeVideoId) clapVideo(activeVideoId, document.getElementById('watchClapBurst'));
+        });
+
+        document.getElementById('watchBookmarkBtn').addEventListener('click', () => {
+          if (activeVideoId) toggleBookmark(activeVideoId);
+        });
+
+        document.getElementById('watchFollowBtn').addEventListener('click', () => {
+          const video = state.videos.find((v) => v.id === activeVideoId);
+          if (video) toggleFollow(video.creatorId);
+        });
+
+        document.getElementById('commentForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('commentInput');
+          const text = input.value.trim();
+          if (!text || !activeVideoId) return;
+          const video = state.videos.find((v) => v.id === activeVideoId);
+          if (!video) return;
+          video.comments = video.comments || [];
+          video.comments.unshift({
+            id: `c-${Date.now()}`,
+            author: 'You (Reader)',
+            text,
+            time: 'Just now',
+          });
+          input.value = '';
+          saveState();
+          renderTranscriptAndComments(video);
+          showToast('Response posted.');
+        });
+
+        // Publish Modal
+        const publishModal = document.getElementById('publishModal');
+        document.getElementById('openPublishBtn').addEventListener('click', () => publishModal.classList.remove('hidden'));
+        document.getElementById('closePublishModalBtn').addEventListener('click', () => publishModal.classList.add('hidden'));
+        document.getElementById('cancelPublishBtn').addEventListener('click', () => publishModal.classList.add('hidden'));
+        publishModal.addEventListener('click', (e) => {
+          if (e.target.id === 'publishModal') publishModal.classList.add('hidden');
+        });
+
+        document.getElementById('publishForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('pubTitle').value.trim();
+          const authorName = document.getElementById('pubAuthor').value.trim();
+          const topic = document.getElementById('pubTopic').value;
+          const ratio = document.getElementById('pubRatio').value;
+          const durationSec = Math.max(15, Number(document.getElementById('pubDuration').value) || 240);
+          const videoUrl = document.getElementById('pubVideoUrl').value.trim();
+          const subtitle = document.getElementById('pubSummary').value.trim();
+          const rawLines = document.getElementById('pubTranscript').value.trim().split('\n').filter(Boolean);
+
+          let creator = CREATORS.find((c) => c.name.toLowerCase() === authorName.toLowerCase());
+          if (!creator) {
+            const newId = `creator-${Date.now()}`;
+            creator = {
+              id: newId,
+              name: authorName,
+              handle: `@${authorName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) || 'creator'}`,
+              role: 'Independent Contributor',
+              avatar: `https://placehold.co/120x120/191919/FFFFFF?text=${encodeURIComponent(authorName.slice(0, 2).toUpperCase())}`,
+              accent: '#1A8917',
+            };
+            CREATORS.push(creator);
+          }
+
+          const transcript = rawLines.length
+            ? rawLines.map((line, i) => {
+                const match = line.match(/^(\d{2}:\d{2})\s*[—-]\s*(.+)$/);
+                if (match) return { time: match[1], text: match[2] };
+                const sec = i * 45;
+                return { time: formatDuration(sec), text: line };
+              })
+            : [{ time: '00:00', text: subtitle }];
+
+          const newVideo = {
+            id: `vid-${Date.now()}`,
+            title,
+            subtitle,
+            creatorId: creator.id,
+            topic,
+            ratio,
+            durationSec,
+            publishedLabel: 'Just now',
+            staffPick: false,
+            claps: 1,
+            videoUrl,
+            palette: ['#1B263B', '#415A77', '#778DA9', '#E0E1DD'],
+            transcript,
+            comments: [],
+          };
+
+          state.videos.unshift(newVideo);
+          saveState();
+          e.target.reset();
+          publishModal.classList.add('hidden');
+          renderSidebarCreators();
+          renderFeed();
+          renderRightRail();
+          showToast('Video essay published to Redium.');
+        });
+
+        // Escape key closes active modal
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!document.getElementById('watchModal').classList.contains('hidden')) closeWatchModal();
+            publishModal.classList.add('hidden');
+            mobileBackdrop.classList.add('hidden');
+          }
+        });
+
+        // Redraw thumbnails on resize
+        window.addEventListener('resize', () => {
+          renderAllThumbnails();
+          if (activeVideoId) {
+            const video = state.videos.find((v) => v.id === activeVideoId);
+            if (video && !video.videoUrl) {
+              renderCanvasFrame(document.getElementById('generativeCanvas'), video, playheadSec, false);
+            }
+          }
+        });
+      }
+
+      // Initialize
+      applyTheme(state.theme);
+      document.getElementById('leftSidebar').classList.toggle('hidden', !state.sidebarOpen);
+      renderTopics();
+      renderSidebarCreators();
+      renderFeed();
+      renderRightRail();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
